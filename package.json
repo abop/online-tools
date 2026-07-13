@@ -1,0 +1,9 @@
+{
+  "name": "unix-timestamp-converter",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "TZ=America/New_York node --test"
+  }
+}
