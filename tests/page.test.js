@@ -26,6 +26,28 @@ test("page exposes readable live status and time-zone text", () => {
   assert.match(html, />UTC</);
 });
 
+test("page declares the approved SVG favicon", async () => {
+  assert.match(
+    html,
+    /<link\s+rel="icon"\s+href="\.\/favicon\.svg"\s+type="image\/svg\+xml">/,
+  );
+
+  const favicon = await readFile(
+    new URL("../favicon.svg", import.meta.url),
+    "utf8",
+  );
+
+  assert.match(favicon, /<svg[^>]*role="img"[^>]*aria-labelledby="favicon-title"/);
+  assert.match(
+    favicon,
+    /<title id="favicon-title">Unix timestamp clock<\/title>/,
+  );
+
+  for (const value of ["#080b0a", "#2b3531", "#63e69b"]) {
+    assert.match(favicon.toLowerCase(), new RegExp(value));
+  }
+});
+
 test("stylesheet implements the approved design tokens and breakpoint", () => {
   for (const value of [
     "#080b0a",
