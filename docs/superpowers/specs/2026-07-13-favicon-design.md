@@ -8,17 +8,19 @@ architecture.
 
 ## Visual Design
 
-The favicon is a square SVG containing a minimal clock outline. It uses only
-existing design tokens:
+The favicon is a square SVG using the approved **D · Precision Marks** clock
+concept. It uses only existing design tokens:
 
 - Canvas background: `#080B0A`.
-- Structural border and clock outline: `#2B3531` and `#63E69B`.
-- Clock hands: `#63E69B`.
+- Four corner registration marks: `#2B3531`.
+- Clock hands and square center pivot: `#63E69B`.
 - Square outer geometry with no gradient, shadow, text, or animation.
 
-The clock face and hands must remain distinct at a rendered size of `16x16`.
-The hands show an intentionally asymmetric time so the mark is not mistaken
-for a plus sign.
+The mark deliberately omits a complete clock circle. Four open corner marks
+frame the centered hands, giving the icon the precise, developer-tool quality
+of a targeting reticle while preserving a readable clock silhouette. The
+hands show an intentionally asymmetric time so the mark is not mistaken for a
+plus sign. All elements must remain distinct at a rendered size of `16x16`.
 
 ## Integration
 
