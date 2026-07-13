@@ -13,7 +13,7 @@ concept. It uses only existing design tokens:
 
 - Canvas background: `#080B0A`.
 - Four corner registration marks: `#2B3531`.
-- Clock hands and square center pivot: `#63E69B`.
+- Clock hands and center pivot: `#63E69B`.
 - Square outer geometry with no gradient, shadow, text, or animation.
 
 The mark deliberately omits a complete clock circle. Four open corner marks
