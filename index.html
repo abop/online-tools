@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#080b0a">
+    <meta
+      name="description"
+      content="Convert Unix timestamps in milliseconds to local or UTC date and time."
+    >
+    <title>Unix Timestamp Converter</title>
+    <link rel="stylesheet" href="./styles.css">
+  </head>
+  <body>
+    <main class="converter" aria-labelledby="page-title">
+      <div class="topline">
+        <span>EPOCH / CONVERTER</span>
+        <span class="status-wrap">
+          <span class="status-dot" aria-hidden="true"></span>
+          <span id="status" aria-live="polite">READY</span>
+        </span>
+      </div>
+
+      <div class="heading">
+        <div class="title-block">
+          <h1 id="page-title">Unix Timestamp</h1>
+          <p>milliseconds ↔ date.time</p>
+        </div>
+
+        <div class="zone">
+          <div class="segments" role="group" aria-label="Time zone">
+            <button
+              type="button"
+              data-mode="local"
+              aria-pressed="true"
+            >LOCAL</button>
+            <button
+              type="button"
+              data-mode="utc"
+              aria-pressed="false"
+            >UTC</button>
+          </div>
+          <p id="zone-label">Local time</p>
+        </div>
+      </div>
+
+      <div class="fields">
+        <div class="field">
+          <label for="timestamp">
+            <span>Milliseconds</span>
+            <span>INT</span>
+          </label>
+          <input
+            id="timestamp"
+            type="text"
+            inputmode="numeric"
+            autocomplete="off"
+            spellcheck="false"
+            aria-describedby="timestamp-error"
+          >
+          <p id="timestamp-error" class="error" hidden></p>
+        </div>
+
+        <div class="field">
+          <label for="date-time">
+            <span>Date &amp; time</span>
+            <span>LOCAL / UTC</span>
+          </label>
+          <input
+            id="date-time"
+            type="datetime-local"
+            step="0.001"
+            aria-describedby="date-time-error"
+          >
+          <p id="date-time-error" class="error" hidden></p>
+        </div>
+      </div>
+
+      <div class="metadata">
+        <span>PRECISION: 1 MS</span>
+        <span>RANGE VALIDATED</span>
+      </div>
+    </main>
+
+    <script type="module" src="./src/app.js"></script>
+  </body>
+</html>
