@@ -18,6 +18,8 @@ test("page exposes the synchronized controls and linked errors", () => {
 
 test("page exposes readable live status and time-zone text", () => {
   assert.match(html, /id="status"[^>]*aria-live="polite"/);
+  assert.match(html, /id="timestamp-error"[^>]*aria-live="polite"/);
+  assert.match(html, /id="date-time-error"[^>]*aria-live="polite"/);
   assert.match(html, /id="zone-label"/);
   assert.match(html, /role="group"[^>]*aria-label="Time zone"/);
   assert.match(html, />LOCAL</);

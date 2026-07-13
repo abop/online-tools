@@ -62,7 +62,16 @@ export function withDateTimeInput(state, input) {
 }
 
 export function withMode(state, mode) {
-  return createState(state.timestamp, mode);
+  try {
+    return createState(state.timestamp, mode);
+  } catch {
+    return {
+      ...state,
+      timestampError: "",
+      dateTimeError: "This instant cannot be shown in the selected time zone.",
+      status: "invalid",
+    };
+  }
 }
 
 function setError(input, errorNode, message) {

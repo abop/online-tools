@@ -115,6 +115,11 @@ export function parseDateTime(input, mode) {
     second: Number(match[6] ?? 0),
     millisecond: Number((match[7] ?? "0").padEnd(3, "0")),
   };
+
+  if (parts.year < 1) {
+    return { ok: false, error: "Enter a valid date and time." };
+  }
+
   const date = buildDate(parts, mode);
 
   if (

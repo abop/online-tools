@@ -42,6 +42,7 @@ test("local formatting and parsing round-trip the same instant", () => {
 });
 
 test("date-time parsing rejects impossible dates and skipped local times", () => {
+  assert.equal(parseDateTime("0000-01-01T00:00:00.000", "utc").ok, false);
   assert.equal(parseDateTime("2023-02-29T10:00:00.000", "utc").ok, false);
   assert.equal(parseDateTime("2024-03-10T02:30:00.000", "local").ok, false);
 });

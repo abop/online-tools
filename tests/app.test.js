@@ -53,3 +53,13 @@ test("mode changes preserve the canonical instant", () => {
   assert.equal(utc.dateTimeInput, "2024-01-15T12:00:00.000");
   assert.equal(utc.zoneLabel, "UTC · UTC+00:00");
 });
+
+test("mode changes keep the previous mode when the instant cannot be displayed", () => {
+  const utc = createState(-62_135_596_800_000, "utc");
+  const local = withMode(utc, "local");
+
+  assert.equal(local.timestamp, utc.timestamp);
+  assert.equal(local.mode, "utc");
+  assert.equal(local.status, "invalid");
+  assert.match(local.dateTimeError, /cannot be shown/);
+});
